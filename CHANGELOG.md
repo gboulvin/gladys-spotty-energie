@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
 ### Added
 
 - Spotty Energie integration: Austrian day-ahead spot prices (aWATTar Austria market data, EPEX Spot) as a `Spot price Austria` device with five EUR/kWh sensors (current, next, lowest, highest, average today).
@@ -22,4 +24,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, Open-Meteo driver, scene trigger, action and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-spotty-energie/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-spotty-energie/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-spotty-energie/releases/tag/v1.1.0
