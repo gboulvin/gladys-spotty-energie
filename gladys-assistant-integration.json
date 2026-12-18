@@ -3,177 +3,314 @@
   "type": "device",
   "name": "Spotty Energie",
   "description": {
-    "en": "Tarif spot Autriche",
-    "fr": "Intégration Spotty Energie pour Gladys Assistant.",
-    "de": "Spotty Energie-Integration für Gladys Assistant.",
-    "es": "Integración de Spotty Energie para Gladys Assistant."
+    "en": "Austrian spot electricity prices, as a device and dashboard widget",
+    "fr": "Prix spot de l'électricité en Autriche : appareil et widget de tableau de bord",
+    "de": "Österreichische Strom-Spotpreise als Gerät und Dashboard-Widget",
+    "es": "Precios spot de electricidad en Austria: dispositivo y widget de panel"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-spotty-energie:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-spotty-energie/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Spot prices come from the public aWATTar Austria market data (EPEX Spot, no account needed). Enter your supplier's supplement and VAT to get your own price.",
+        "fr": "Les prix spot viennent des données de marché publiques aWATTar Autriche (EPEX Spot, sans compte). Saisissez le supplément de votre fournisseur et la TVA pour obtenir votre prix.",
+        "de": "Die Spotpreise stammen aus den öffentlichen aWATTar-Marktdaten für Österreich (EPEX Spot, ohne Konto). Geben Sie Aufschlag und MwSt. Ihres Anbieters ein, um Ihren Preis zu erhalten.",
+        "es": "Los precios spot proceden de los datos de mercado públicos de aWATTar Austria (EPEX Spot, sin cuenta). Introduzca el recargo de su proveedor y el IVA para obtener su precio."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.awattar.at/services/api",
+          "label": {
+            "en": "aWATTar API",
+            "fr": "API aWATTar",
+            "de": "aWATTar-API",
+            "es": "API de aWATTar"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
+      "key": "markup",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Supplement (ct/kWh, net)",
+        "fr": "Supplément (ct/kWh, HT)",
+        "de": "Aufschlag (ct/kWh, netto)",
+        "es": "Recargo (ct/kWh, neto)"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Supplier margin and fees added to the market price, before VAT.",
+        "fr": "Marge et frais du fournisseur ajoutés au prix du marché, avant TVA.",
+        "de": "Marge und Gebühren des Anbieters auf den Marktpreis, vor MwSt.",
+        "es": "Margen y tarifas del proveedor añadidos al precio de mercado, antes del IVA."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+      "placeholder": {
+        "en": "e.g. 1.5",
+        "fr": "ex. 1.5",
+        "de": "z. B. 1.5",
+        "es": "p. ej. 1.5"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "key": "vat",
+      "type": "number",
+      "label": {
+        "en": "VAT (%)",
+        "fr": "TVA (%)",
+        "de": "MwSt. (%)",
+        "es": "IVA (%)"
+      },
+      "description": {
+        "en": "Value added tax applied to the price (20 % in Austria).",
+        "fr": "TVA appliquée au prix (20 % en Autriche).",
+        "de": "Auf den Preis angewandte Mehrwertsteuer (20 % in Österreich).",
+        "es": "IVA aplicado al precio (20 % en Austria)."
+      },
+      "required": false,
+      "default": 20,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "key": "cheap_threshold",
+      "type": "number",
+      "label": {
+        "en": "Cheap price threshold (ct/kWh)",
+        "fr": "Seuil de prix bas (ct/kWh)",
+        "de": "Schwelle für günstigen Preis (ct/kWh)",
+        "es": "Umbral de precio barato (ct/kWh)"
+      },
+      "description": {
+        "en": "A price at or under this value (VAT included) fires the \"cheap price\" trigger.",
+        "fr": "Un prix inférieur ou égal à cette valeur (TVA comprise) déclenche « prix bas ».",
+        "de": "Ein Preis bis zu diesem Wert (inkl. MwSt.) löst „Günstiger Preis“ aus.",
+        "es": "Un precio igual o inferior a este valor (IVA incluido) activa «precio barato»."
+      },
+      "required": false,
+      "default": 10,
+      "min": -100,
+      "max": 1000
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the price service",
+        "fr": "Tester le service de prix",
+        "de": "Preisdienst testen",
+        "es": "Probar el servicio de precios"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "cheap_price_started",
+      "label": {
+        "en": "Cheap price started",
+        "fr": "Prix bas atteint",
+        "de": "Günstiger Preis erreicht",
+        "es": "Precio barato alcanzado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The current price fell to the cheap threshold or below.",
+        "fr": "Le prix actuel est passé sous le seuil de prix bas.",
+        "de": "Der aktuelle Preis ist auf die günstige Schwelle oder darunter gefallen.",
+        "es": "El precio actual ha bajado al umbral barato o por debajo."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price (EUR/kWh)",
+            "fr": "Prix (EUR/kWh)",
+            "de": "Preis (EUR/kWh)",
+            "es": "Precio (EUR/kWh)"
+          }
+        },
+        {
+          "key": "start",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Slot start (ISO)",
+            "fr": "Début du créneau (ISO)",
+            "de": "Beginn des Zeitfensters (ISO)",
+            "es": "Inicio de la franja (ISO)"
+          }
+        },
+        {
+          "key": "level",
+          "type": "string",
+          "label": {
+            "en": "Price level",
+            "fr": "Niveau de prix",
+            "de": "Preisniveau",
+            "es": "Nivel de precio"
+          }
+        }
+      ]
+    },
+    {
+      "key": "negative_price_started",
+      "label": {
+        "en": "Negative price started",
+        "fr": "Prix négatif atteint",
+        "de": "Negativer Preis erreicht",
+        "es": "Precio negativo alcanzado"
+      },
+      "description": {
+        "en": "The current price became negative: consuming earns money.",
+        "fr": "Le prix actuel est devenu négatif : consommer rapporte.",
+        "de": "Der aktuelle Preis ist negativ geworden: Verbrauch bringt Geld.",
+        "es": "El precio actual se ha vuelto negativo: consumir da dinero."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price (EUR/kWh)",
+            "fr": "Prix (EUR/kWh)",
+            "de": "Preis (EUR/kWh)",
+            "es": "Precio (EUR/kWh)"
+          }
+        },
+        {
+          "key": "start",
+          "type": "string",
+          "label": {
+            "en": "Slot start (ISO)",
+            "fr": "Début du créneau (ISO)",
+            "de": "Beginn des Zeitfensters (ISO)",
+            "es": "Inicio de la franja (ISO)"
+          }
+        },
+        {
+          "key": "level",
+          "type": "string",
+          "label": {
+            "en": "Price level",
+            "fr": "Niveau de prix",
+            "de": "Preisniveau",
+            "es": "Nivel de precio"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_prices",
+      "label": {
+        "en": "Refresh the prices",
+        "fr": "Actualiser les prix",
+        "de": "Preise aktualisieren",
+        "es": "Actualizar los precios"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Reads the market now and returns the current and cheapest upcoming price.",
+        "fr": "Lit le marché maintenant et renvoie le prix actuel et le moins cher à venir.",
+        "de": "Liest den Markt jetzt und liefert aktuellen und günstigsten kommenden Preis.",
+        "es": "Lee el mercado ahora y devuelve el precio actual y el más barato próximo."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "current_price",
+          "type": "number",
+          "label": {
+            "en": "Current price (EUR/kWh)",
+            "fr": "Prix actuel (EUR/kWh)",
+            "de": "Aktueller Preis (EUR/kWh)",
+            "es": "Precio actual (EUR/kWh)"
+          }
+        },
+        {
+          "key": "cheapest_price",
+          "type": "number",
+          "label": {
+            "en": "Cheapest upcoming price (EUR/kWh)",
+            "fr": "Prix le plus bas à venir (EUR/kWh)",
+            "de": "Günstigster kommender Preis (EUR/kWh)",
+            "es": "Precio más bajo próximo (EUR/kWh)"
+          }
+        },
+        {
+          "key": "cheapest_start",
+          "type": "string",
+          "label": {
+            "en": "Cheapest slot start (ISO)",
+            "fr": "Début du créneau le moins cher (ISO)",
+            "de": "Beginn des günstigsten Zeitfensters (ISO)",
+            "es": "Inicio de la franja más barata (ISO)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "spot_prices",
+      "label": {
+        "en": "Spot prices",
+        "fr": "Prix spot",
+        "de": "Spotpreise",
+        "es": "Precios spot"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Current and next price, price chart and cheapest upcoming slot.",
+        "fr": "Prix actuel et suivant, courbe des prix et créneau le moins cher à venir.",
+        "de": "Aktueller und nächster Preis, Preisdiagramm und günstigstes kommendes Zeitfenster.",
+        "es": "Precio actual y siguiente, gráfico de precios y franja más barata próxima."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["AT"]
 }
