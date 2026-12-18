@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0f2a43"/>
+  <rect y="400" width="800" height="134" fill="#0b1f33"/>
+  <g fill="#f5b700">
+    <rect x="120" y="250" width="60" height="150" rx="6"/>
+    <rect x="200" y="210" width="60" height="190" rx="6"/>
+    <rect x="280" y="290" width="60" height="110" rx="6"/>
+    <rect x="360" y="170" width="60" height="230" rx="6"/>
+    <rect x="440" y="230" width="60" height="170" rx="6"/>
+    <rect x="520" y="310" width="60" height="90" rx="6"/>
+    <rect x="600" y="270" width="60" height="130" rx="6"/>
+  </g>
+  <polygon points="650,60 590,150 630,150 610,215 690,110 645,110" fill="#ffd84d"/>
+  <rect x="110" y="40" width="30" height="6" fill="#ed2939"/>
+  <rect x="110" y="46" width="30" height="6" fill="#ffffff"/>
+  <rect x="110" y="52" width="30" height="6" fill="#ed2939"/>
+  <text x="400" y="475" font-family="Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#ffffff" text-anchor="middle">Spotty Energie</text>
+  <text x="400" y="513" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#9fb8d0" text-anchor="middle">Tarif spot Autriche · EUR/kWh</text>
+</svg>

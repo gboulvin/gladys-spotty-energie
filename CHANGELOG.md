@@ -12,6 +12,14 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Spotty Energie integration, created from the Gladys JavaScript template.
+- Spotty Energie integration: Austrian day-ahead spot prices (aWATTar Austria market data, EPEX Spot) as a `Spot price Austria` device with five EUR/kWh sensors (current, next, lowest, highest, average today).
+- Configuration of the supplier supplement, the VAT and the cheap price threshold.
+- Scene triggers `cheap_price_started` and `negative_price_started`, scene action `refresh_prices`, dashboard widget `spot_prices`, and a "Test the price service" button.
+- Manifest texts and documentation in English, French, German and Spanish; countries limited to Austria (`AT`), cloud transport.
+- Gladys SDK checked: `@gladysassistant/integration-sdk` 0.16.1 is already the latest version.
+
+### Removed
+
+- The template's demo devices, Open-Meteo driver, scene trigger, action and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-spotty-energie/commits/main
