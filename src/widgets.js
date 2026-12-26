@@ -27,13 +27,16 @@ const LEVELS = {
   },
 };
 
+// Built once and reused: an Intl formatter holds native memory the garbage
+// collector does not see, so one per call grows the container's memory.
+const HHMM_FORMAT = new Intl.DateTimeFormat('en-GB', {
+  timeZone: TIME_ZONE,
+  hour: '2-digit',
+  minute: '2-digit',
+});
+
 // Local time of a slot, e.g. "14:00" (the user's own clock is not known here).
-const hhmm = (ms) =>
-  new Intl.DateTimeFormat('en-GB', {
-    timeZone: TIME_ZONE,
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(ms);
+const hhmm = (ms) => HHMM_FORMAT.format(ms);
 
 export const WIDGETS = {
   [SPOT_PRICES_WIDGET]: {

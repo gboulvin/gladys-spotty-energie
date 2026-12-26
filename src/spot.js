@@ -27,14 +27,18 @@ export function resetCache() {
   cache = null;
 }
 
+// Built once and reused: an Intl formatter holds native memory the garbage
+// collector does not see, so one per call grows the container's memory.
+const VIENNA_DAY_FORMAT = new Intl.DateTimeFormat('en-CA', {
+  timeZone: TIME_ZONE,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
 /** Calendar day (YYYY-MM-DD) of a timestamp in the Austrian time zone. */
 export function viennaDay(ms) {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: TIME_ZONE,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(ms);
+  return VIENNA_DAY_FORMAT.format(ms);
 }
 
 /**
